@@ -7,9 +7,14 @@
     "logo": "logo.png",
     "links": [
       {
-        "name": "GitHub",
+        "name": "GitHub 1",
         "icon": "fab fa-github",
         "url": "https://github.com/baramrayyan"
+      },
+      {
+        "name": "GitHub 2",
+        "icon": "fab fa-github",
+        "url": "https://github.com/ImZaw"
       },
       {
         "name": "Email",
@@ -40,7 +45,19 @@
       "id": "qs",
       "title": "Quiz Platform",
       "description": "A simple quiz website with multiple choice questions, helping me to study for exams. I used AI to build it.",
-      "url": "sites/qs"
+      "url": "https://baramrayyan.github.io/qs/"
+    },
+    {
+      "id": "digital-skills-summary",
+      "title": "Digital Skills Summary",
+      "description": "A translated, student-focused study resource for University of Jordan students, featuring 14+ designed chapters and a large collection of practice questions. Sold 200+ units per semester with a two-person team.",
+      "url": "sites/digital-skills-summary/"
+    },
+    {
+      "id": "vault",
+      "title": "Vault",
+      "description": "A installable web app (PWA) for tracking personal income, expenses, savings goals, debts, and side accounts — with real‑time sync via Firebase.",
+      "url": "https://baramrayyan.github.io/Vault/"
     },
     {
       "id": "small-projects",
@@ -49,19 +66,11 @@
       "url": "https://github.com/baramrayyan/small-projects"
     }
   ],
-  "articles": [
-    {
-      "id": "intro",
-      "title": "Introduction",
-      "date": "2006-07-25",
-      "description": "To know me more.",
-      "file": "articles/intro.md"
-    }
-  ],
+  "articles": [],
   "certifications": [
     {
       "title": "Problem-Solving Competition",
-      "description": "Secured 8th place in the competition which was held in my university, it was a great experience especially it was in my very first semester in the university.",
+      "description": "Secured 8th place in the competition which was held in my university, it was a great experience especially because it was in my very first semester in the university.",
       "year": "2024"
     }
   ],
@@ -79,7 +88,15 @@
       "level": "Intermediate"
     },
     {
+      "name": "Scraping",
+      "level": "Intermediate"
+    },
+    {
       "name": "Linux",
+      "level": "Intermediate"
+    },
+    {
+      "name": "WORD, PDFs",
       "level": "Intermediate"
     },
     {
@@ -93,10 +110,16 @@
   ],
   "education": [
     {
+      "title": "Erasmus+ in Computer Engineering",
+      "institution": "Universidade Politécnica de Tomar",
+      "year": "First Semester 2026/2027",
+      "description": "https://www.ipt.pt"
+    },
+    {
       "title": "Network Engineering and Security",
       "institution": "Jordan University of Science and Technology",
       "year": "2024 - 2029",
-      "description": ""
+      "description": "I currently have a Distinguished academic standing."
     }
   ],
   "lifeExperience": [

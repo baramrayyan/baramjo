@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000c24" />
+    <meta
+      name="description"
+      content="A translated digital skills study resource created for University of Jordan students, with 14+ chapters and practice questions."
+    />
+    <title>Digital Skills Summary | Baramjo</title>
+    <link rel="icon" href="../../logo.png" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;600;700&family=Outfit:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="background-effects">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+    </div>
+
+    <nav class="navbar">
+      <div class="nav-content" style="justify-content: flex-start; gap: 1rem">
+        <a href="../../index.html" class="logo-text">Baramjo</a>
+        <div class="nav-cli">
+          <span class="cli-prompt">cd</span>
+          <div class="cli-input-wrapper">
+            <input
+              type="text"
+              id="cli-input"
+              placeholder="Overview, chapters, impact..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Jump to a project section"
+            />
+            <ul
+              id="cli-suggestions"
+              class="cli-suggestions"
+              style="display: none"
+            ></ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <article class="glass-panel fade-in visible">
+        <a href="../../index.html#projects" class="back-btn"
+          >&larr; Back to Projects</a
+        >
+
+        <header id="overview" class="blog-header">
+          <div class="timeline-date">
+            LEARNING RESOURCE · UNIVERSITY OF JORDAN
+          </div>
+          <h1>Digital Skills Summary</h1>
+          <p class="blog-content">
+            A student-focused study resource for University of Jordan (JU)
+            students, built from translated, carefully prepared chapter
+            summaries and practice questions to support review and exam
+            preparation.
+          </p>
+        </header>
+
+        <section class="section" id="impact">
+          <h2 class="section-title">Project at a glance</h2>
+          <div class="grid">
+            <div class="card">
+              <h3>14+ Chapters</h3>
+              <p>Designed, prepared, and translated learning material.</p>
+            </div>
+            <div class="card">
+              <h3>200+ Units</h3>
+              <p>Sold per semester to students.</p>
+            </div>
+            <div class="card">
+              <h3>1,000+ JOD</h3>
+              <p>
+                Approximate combined revenue per semester, shared between two
+                collaborators.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="chapters">
+          <h2 class="section-title">What I created</h2>
+          <div class="blog-content">
+            <p>
+              I developed the summary for JU students, organizing and
+              translating more than 14 chapters into a clear, practical study
+              resource. I also collected a substantial set of questions so
+              students can review key topics, practice, and prepare for exams.
+            </p>
+          </div>
+          <div class="grid project-detail-grid">
+            <div class="card">
+              <h3>Content and translation</h3>
+              <p>
+                Prepared and translated 14+ chapters, structuring the material
+                into an approachable study guide.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Question collection</h3>
+              <p>
+                Gathered practice questions to help students review key topics
+                and test their understanding.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Design and preparation</h3>
+              <p>
+                Designed and formatted the chapters to make the content
+                organized and practical to use.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Sales and collaboration</h3>
+              <p>
+                Sold 200+ units per semester as a two-person team, with 1,000+
+                JOD in approximate combined revenue shared between the
+                collaborators.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="samples">
+          <h2 class="section-title">Chapter 1 samples</h2>
+          <div class="grid project-detail-grid">
+            <a
+              class="card"
+              href="Chapter%201.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <h3>Chapter 1</h3>
+              <div class="card-meta">View PDF &rarr;</div>
+            </a>
+            <a
+              class="card"
+              href="Past%201.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <h3>Past Exams</h3>
+              <div class="card-meta">View PDF &rarr;</div>
+            </a>
+            <a
+              class="card"
+              href="Questions%201.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <h3>Practice Questions</h3>
+              <div class="card-meta">View PDF &rarr;</div>
+            </a>
+          </div>
+        </section>
+
+        <p class="timeline-desc">
+          Independent student resource. This project is not an official
+          publication of the University of Jordan.
+        </p>
+      </article>
+    </main>
+
+    <footer>
+      <p>&copy; <span id="year"></span> Baramjo. All rights reserved.</p>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const sections = [
+        { name: "Overview", id: "overview" },
+        { name: "Chapters", id: "chapters" },
+        { name: "Impact", id: "impact" },
+        { name: "Samples", id: "samples" },
+      ];
+      const input = document.getElementById("cli-input");
+      const suggestions = document.getElementById("cli-suggestions");
+
+      input.addEventListener("input", () => {
+        const query = input.value
+          .trim()
+          .replace(/^cd\s+/i, "")
+          .toLowerCase();
+        suggestions.replaceChildren();
+        if (!query) {
+          suggestions.style.display = "none";
+          return;
+        }
+
+        sections
+          .filter((section) => section.name.toLowerCase().startsWith(query))
+          .forEach((section) => {
+            const item = document.createElement("li");
+            item.textContent = section.name;
+            item.addEventListener("click", () => {
+              document
+                .getElementById(section.id)
+                .scrollIntoView({ behavior: "smooth" });
+              input.value = "";
+              suggestions.style.display = "none";
+            });
+            suggestions.appendChild(item);
+          });
+        suggestions.style.display = suggestions.childElementCount
+          ? "block"
+          : "none";
+      });
+
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && suggestions.firstElementChild) {
+          event.preventDefault();
+          suggestions.firstElementChild.click();
+        }
+        if (event.key === "Escape") suggestions.style.display = "none";
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest(".nav-cli"))
+          suggestions.style.display = "none";
+      });
+    </script>
+  </body>
+</html>

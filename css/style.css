@@ -337,6 +337,10 @@ html {
     gap: 2rem;
 }
 
+.project-detail-grid {
+    margin-top: 1.5rem;
+}
+
 .card {
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
