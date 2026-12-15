@@ -1,131 +1,129 @@
-# Baramjo Introduction Site Documentation
+<div align="center">
 
-This document explains how to customize your introduction site using the `config.json` file. Since the site is fully static, all of the dynamic content you see is powered by this single configuration file.
+<img src="./logo.png" alt="Baramjo logo" width="88" />
 
-## `config.json` Structure
+# Baramjo
 
-The `config.json` file is a JSON object that contains several top-level keys representing the different sections of your site.
+**My personal site — a fully static portfolio driven by a single `config.json`.**
 
-### 1. Hero Section (`hero`)
-Controls the main introductory section at the top of the page.
+[![Live Site](https://img.shields.io/badge/site-baramjo.tech-4caf50)](https://www.baramjo.tech)
+![Status](https://img.shields.io/badge/status-personal%20site-blue)
+![Static](https://img.shields.io/badge/stack-HTML%20%2F%20CSS%20%2F%20JS-orange)
 
-```json
-"hero": {
-  "title": "Welcome to Baramjo",          // Large main title
-  "subtitle": "Discover My Universe",       // Smaller subtitle below the title
-  "description": "I'm a developer...",      // Short introductory paragraph
-  "logo": "logo.png",                       // Path to your profile image or logo
-  "links": [                                // (Optional) Array of social/contact links
-    {
-      "name": "GitHub",                     // Display text
-      "icon": "fab fa-github",              // (Optional) FontAwesome icon class
-      "url": "https://github.com/..."       // Target link
-    }
-  ]
-}
+</div>
+
+---
+
+## About
+
+Baramjo is my personal website and portfolio. The name comes from **Bara'** + **Jo**rdan (I'm from Irbid). It's plain HTML, CSS and vanilla JavaScript with no build step and no framework. Everything you see on the page (hero, projects, articles, skills, timelines) is rendered from one file, `config.json`, so updating the site means editing JSON or dropping in a Markdown file.
+
+## Features
+
+- 🧑‍💻 **Hero section** with title, subtitle, short intro, logo, and social/contact links
+- ⌨️ **Command-line navigation** — type in the navbar prompt (e.g. `cd projects`) and pick from autocomplete suggestions to jump to Projects, Articles, or About
+- 🗂️ **Projects grid** — cards that open each project in a new tab (external repos or a site hosted inside this repo)
+- 📝 **Articles** — write a Markdown file, register it in `config.json`, and it's rendered on `article.html` with [marked](https://marked.js.org)
+- 🏆 **Certifications & awards** shown in a browser-window mockup with clickable tabs
+- 🧠 **Skills** displayed as tags with a proficiency level
+- 🕒 **Timelines** for Experience, Education, and Life Experience, sorted newest first. A timeline hides itself automatically when its array is empty.
+- ✨ **Design** — glassmorphism panels, animated background blobs, fade-in on scroll, responsive down to small phones
+- 🌐 **Custom domain** at `www.baramjo.tech` (via `CNAME`)
+
+## Tech Stack
+
+| Layer | Choice |
+|---|---|
+| Markup / logic | HTML + vanilla JavaScript (no build step) |
+| Styling | Plain CSS (`css/style.css`) |
+| Content | `config.json` + Markdown files |
+| Markdown rendering | marked (loaded from jsDelivr) |
+| Icons | Font Awesome 6.4 (cdnjs) |
+| Fonts | Inter, Fira Code, Outfit (Google Fonts) |
+| Hosting | Static hosting with a custom domain |
+
+## Getting Started
+
+```bash
+# 1. Clone
+git clone https://github.com/baramrayyan/baramjo.git
+cd baramjo
+
+# 2. Serve it locally (don't open index.html directly)
+python -m http.server 8000
+# then open http://localhost:8000
 ```
 
-### 2. Projects Section (`projects`)
-An array of objects representing your portfolio of standalone static sites. These will be displayed as clickable cards.
+The site loads `config.json` and the article Markdown files with `fetch()`, which browsers block on `file://` URLs. Always use a local server.
 
-```json
-"projects": [
-  {
-    "id": "site1",                          // A unique identifier (optional use)
-    "title": "My First Site",               // The title displayed on the card
-    "description": "A sample static site.", // A short description on the card
-    "url": "sites/site1/index.html"         // The actual URL path to the site's index.html
-  }
-]
+## Editing Content
+
+All content lives in `config.json`:
+
+| Key | What it controls | Fields |
+|---|---|---|
+| `hero` | Top intro section | `title`, `subtitle`, `description`, `logo`, `links[]` (`name`, `icon`, `url`) |
+| `projects` | Project cards (open in a new tab) | `id`, `title`, `description`, `url` |
+| `articles` | Article cards | `id` (unique, used in the URL), `title`, `date`, `description`, `file` |
+| `certifications` | Tabs in the awards mockup | `title`, `description`, `year` (optional) |
+| `skills` | Skill tags | `name`, `level` |
+| `education` | Education timeline | `title`, `institution`, `year`, `description` |
+| `experience` | Experience timeline | `title`, `company`, `year`, `description` |
+| `lifeExperience` | Life timeline | `title`, `year`, `description` |
+
+### Adding an article
+
+1. Create `articles/my-post.md` and write it in Markdown.
+2. Add an entry to `articles` in `config.json`:
+
+   ```json
+   {
+     "id": "my-post",
+     "title": "My Post",
+     "date": "2026-01-01",
+     "description": "Short snippet for the card.",
+     "file": "articles/my-post.md"
+   }
+   ```
+
+3. It's now live at `article.html?id=my-post`.
+
+### Adding a project
+
+Add an entry to `projects`. For an external project, use a full URL. For a site hosted inside this repo, put it in `sites/<name>/` and use `sites/<name>` as the URL.
+
+### How timelines are sorted
+
+Items in each timeline are sorted newest first using the **first word of the `year` string** (e.g. `"2024 - 2029"` sorts as `2024`), so keep the start year first.
+
+## Deploying
+
+There's no build step. Push to the branch the site is served from and the static files go live as they are. The `CNAME` file points the site at `www.baramjo.tech`, so don't delete it or the custom domain will break.
+
+## Project Structure
+
 ```
-*Note: Ensure your standalone sites are placed inside the `sites/` folder and linked correctly using the `url` property.*
-
-### 3. Articles Section (`articles`)
-An array of objects representing your blog posts. These link to the `blog.html` template.
-
-```json
-"articles": [
-  {
-    "id": "hello-world",                    // MUST BE UNIQUE. Used in the URL (?id=hello-world)
-    "title": "Hello World",                 // The title displayed on the blog card and page
-    "date": "2026-05-21",                   // The publication date
-    "description": "My first blog post.",   // Short snippet for the card
-    "file": "blogs/hello-world.md"          // The path to the actual Markdown file
-  }
-]
-```
-*Note: To create a new blog, write a `.md` file inside the `blogs/` folder, then add its details to this array.*
-
-### 4. Certifications & Awards Section (`certifications`)
-An array of objects representing your notable achievements or certifications.
-
-```json
-"certifications": [
-  {
-    "title": "Cisco Certified Network Associate", // The name of the achievement
-    "description": "Passed the CCNA exam.",       // A brief description
-    "year": "2025"                                // (Optional) Year it was achieved
-  }
-]
-```
-
-### 5. Skills (`skills`)
-An array of your skills displayed as tags in the sidebar.
-
-```json
-"skills": [
-  {
-    "name": "JavaScript",                   // The name of the skill/language
-    "level": "Advanced"                     // Your proficiency level
-  }
-]
-```
-
-### 5. Education (`education`)
-An array of educational background items that will appear on the timeline.
-
-```json
-"education": [
-  {
-    "title": "Computer Science Degree",     // Your degree or certificate
-    "institution": "University of Tech",    // The school or platform
-    "year": "2020 - 2024",                  // The timespan (used for sorting)
-    "description": "Graduated with honors." // Any extra details
-  }
-]
+baramjo/
+├── index.html          # Home page (sections are filled in by main.js)
+├── article.html        # Article template, loads ?id=<article-id>
+├── config.json         # All site content
+├── css/
+│   └── style.css
+├── js/
+│   ├── main.js         # Renders sections from config.json, CLI-style nav, animations
+│   └── article.js      # Fetches and renders an article's Markdown
+├── articles/           # Markdown articles
+│   └── intro.md
+├── sites/
+│   └── qs/index.html   # Standalone single-file version of my quiz platform
+├── logo.png
+└── CNAME               # Custom domain
 ```
 
-### 6. Experience (`experience`)
-An array of job experiences that will appear on the timeline.
+## Notes to Self
 
-```json
-"experience": [
-  {
-    "title": "Frontend Developer",          // Your job title
-    "company": "Tech Corp",                 // The company name
-    "year": "2024 - Present",               // The timespan
-    "description": "Building modern web..." // Details of your responsibilities
-  }
-]
-```
-
-### 7. Life Experience (`lifeExperience`)
-An array of significant personal achievements or events, also added to the timeline.
-
-```json
-"lifeExperience": [
-  {
-    "title": "First Hackathon Win",         // The event title
-    "year": "2022",                         // The year it occurred
-    "description": "Won first place..."     // Details about the event
-  }
-]
-```
-
-## How the Timelines Work
-The JavaScript on the site automatically takes the `education`, `experience`, and `lifeExperience` arrays, and displays them in three separate timeline sections. Within each individual section, the items are sorted chronologically (newest first) based on the first word in the `year` string (e.g., "2024"). If any of these arrays are empty or omitted from the config, that specific timeline section will be automatically hidden.
-
-## Troubleshooting
-If the site fails to load your changes:
-1. **Invalid JSON**: Make sure your `config.json` is perfectly formatted. A missing comma or an unclosed quote will break the file. You can use a JSON validator online to check.
-2. **Local File Restrictions**: If you open `index.html` directly (as a `file://` path) in some browsers, they block fetching `config.json` due to CORS policies. Always use a local server (like `python -m http.server`) for testing.
+- `config.json` has a `mainSiteUrl` key that nothing in the code reads yet. Either use it or remove it.
+- Titles, descriptions, and Markdown are inserted into the page as HTML (`innerHTML`, `marked.parse`) without sanitizing. That's fine for content I write myself, but never paste untrusted content into `config.json` or an article.
+- `marked` is loaded from jsDelivr without a pinned version, so a future major release could change how articles render. Pin a version if something breaks.
+- `articles/intro.md` is still a placeholder, so the Introduction article is basically empty.
+- Fonts, icons, and `marked` come from CDNs, so the site needs an internet connection to look right.
